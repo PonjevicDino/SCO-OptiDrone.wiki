@@ -1,3 +1,5 @@
+![Title](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/title.png)
+
 This Project aims to create a implementation of a combination of Drone-Tracking and Drone-Controlling. After the Setup has been completed, you
 will be able to get the accurate location of the Drone into the Unity-Scene while also sending control inputs to the Drone.
 
@@ -10,7 +12,7 @@ will be able to get the accurate location of the Drone into the Unity-Scene whil
 - Tracking-Markers (for the Drone)
 - _Wand-Tool_ (or any other Object equipped with markers and trackable via _Motive_)
 
-If two PCs are used - One running _Motive_ + _OptiTack_ and the second one running Unity:
+If two PCs are used - One running _Motive_ + _OptiTrack_ and the second one running Unity:
 - A PC/Laptop with a dedicated LAN-Controller (available if the Laptop has a designated LAN-Port - compatibility with Adapters is not guaranteed)
 	- LAN Cable
 	- ... or any other Way of connecting to the PC, where _Motive_ is running
@@ -40,16 +42,20 @@ Versions may also be used -> check for compatibility with the used Plugins!)
 	- Installs -> Locate
 	- In most cases, the Editor is installed within the ```C:\\Program Files\``` directory
 	- Alternatively, the Editor can be installed through the Archive found in the Unity-Hub
+    ![Unity_Versions](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Unity_Versions.png)
 3. Ensure, that at least a personal License is active
 	- Account (arrow in the top left) -> Manage Licenses -> Add -> Get a free personal license
+    ![Unity_License](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Unity_License.png)
 4. Create the new Project
 	- Projects -> New Project -> Select _2022.3.15f1_ in the Version Selector -> Universal 3D -> Select a Name and the Location -> Create Project
-
+    ![Unity_Project](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Unity_Project.png)
+    
 ## 2. Import the required Assets/Plugins
 ### OptiTrack Plugin
 1. Run the downloaded _.unitypackage_-File
 2. Ensure that only one instance of the Editor is running and that the Package Importer shows up
 3. Hit _All_ and then _Import_
+   ![Unity_OT-Import](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Unity_OT-Import.png)
 4. Wait, until the Import-Process completes
 
 ### TelloForUnity
@@ -65,6 +71,7 @@ Versions may also be used -> check for compatibility with the used Plugins!)
 	- Open the _Tello.cs_-Script on line 390 and make the _disconnect_ function _public_
 5. It might be necessary to install _Newtonsoft-JSON_ for the Project if is is not already installed as a System-Library within Windows
 	- Window -> Package Manager -> Plus-Icon (top left corner) -> _Add package by name..._ -> _com.unity.nuget.newtonsoft-json_ -> Add
+    ![Unity_JSON](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Unity_JSON.png)
 
 ### UnityGLTF
 You might want to add this Package to the Unity-Project if a custom model for the virtual Drone will be used. It is not required to proceed, as
@@ -88,6 +95,8 @@ the project, and will for simplicity reasons therefore not be explained here.
 	- Draw Cameras: Enable
 	- **Record on Play: Enable**
 
+    ![Unity_OT-Component](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Unity_OT-Component.png)
+
 	The IP-Address of the own PC/Laptop must be entered manually into the corresponding field, so that the communication between Unity and Motive
 	can be handled. It is possible to obtain this IP automatically at every startup, but this requires the LAN Network Controller to be available 
 	for the system at any time - a typical LAN-Adapter will not register as a Network Device within Windows, so a PC/Laptop with a dedicated 
@@ -105,6 +114,7 @@ the project, and will for simplicity reasons therefore not be explained here.
 	```
 	Hit _Play_ within the Editor and check if the correct IP has been received (possible via CMD -> _ipconfig /all_). If yes, proceed with the next
     step. If no, follow the steps within the _Troubleshooting_-Section.
+    ![CMD_IP](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/CMD_IP_.png)
 3. TelloController
 	- Create an empty GameObject and move it to the Origin of the Level (X=0, Y=0, Z=0)
 	- Attach the _TelloController.cs_-Script as a Component (included in the _TelloLib_-Repo)
@@ -401,6 +411,7 @@ anyways. :)
 
 ## 5. Finish Scene-Setup
 1. (Optional) Copy the _dji_tello.glb_ Drone Model from the Project Repo (provided at the end of this Wiki page) and import it to your project
+    ![Tello_Model](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello-Model.png)
     - Alternatively you may create any empty GameObject and proceed with this one - the only disadvantage is, that there won't be any visualization
       of the Drones position.
 2. Attach the _OptiTrack Rigid Body_ Component to the Drone/GameObject
@@ -427,11 +438,12 @@ may help keeping the Scene clean and minimize the Bandwidth usage. This tutorial
 Open the Preferences within _Motive_ and switch to the _Streaming_ Tab
 - Enable: Of course ;)
 - Local Interface: Select the IP, that is in the same Subnet as your own PC (typically this will be an IP starting with ```10.X.X.X``` or
-  ```192.168.X.X```). If only one PC is used, select ```127.0.0.1``` or _localhost_!
+  ```192.168.X.X```). If only one PC is used, select ```127.0.0.1``` or _loopback_!
 - Transmission Type: Unicast
 - Up-Axis: Y-Axis
 - **Remote Trigger: Enable**
 
+![OptiTrack_Streaming](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/OptiTrack_Streaming.png)
 Write down the IP-Address and enter it in Unity within the _Origin(OptiTrack)_-GameObject (Server Address).
 
 ### Getting the Drone into OptiTrack
@@ -439,6 +451,7 @@ Write down the IP-Address and enter it in Unity within the _Origin(OptiTrack)_-G
    height below the cameras view) <br>
    **Hint: As the Drone is a symmetrical object, the lateral orientation may not be captured correctly. To counteract this behavior, place another
    marker at the front or at the back of the Drone. The positioning of that marker is not important - simply remember it, OptiTrack will do the rest.**
+   ![Tello_with_markers](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_with_markers.png)
 2. Place the Drone at the center of the tracking space
 3. **Rotate the Drone so that it faces precisely in the -X direction** <br>
    This step is crucial and by far the hardest for the whole Recipe as the orientation of the virtual drone **has to match** the physical one. <br>
@@ -489,6 +502,7 @@ Unity by following a few simple steps:
 9. Enter the previously assigned ID as the StreamingID
 
 ## Attack-Mode
+![Tello_Attack](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_Attack.png)
 With the Attack-Mode enabled, the Drone will try to reach the target destination, which is constantly moving. This control-setup is more aggressive
 than the normal _DroneMover_, providing about 10 Minutes of action by fleeing from the Drone (until the Battery dies) ;)
 
@@ -646,6 +660,7 @@ To stop the Drone:
 - ... wait until the Battery runs out of charge ;)
 
 ## Route-Mode
+![Tello_FlightPath](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_FlightPath.png)
 In this mode, you can draw any flight route within the tracking area by moving the tracked GameObject. The Drone will fly according to that path
 in a loop until the mode is exited.
 
