@@ -10,7 +10,7 @@ will be able to get the accurate location of the Drone into the Unity-Scene whil
 - Tracking-Markers (for the Drone)
 - _Wand-Tool_ (or any other Object equipped with markers and trackable via _Motive_)
 
-If two PCs are used | One running _Motive_ + _OptiTack_ and the second one running Unity
+If two PCs are used - One running _Motive_ + _OptiTack_ and the second one running Unity:
 - A PC/Laptop with a dedicated LAN-Controller (available if the Laptop has a designated LAN-Port - compatibility with Adapters is not guaranteed)
 	- LAN Cable
 	- ... or any other Way of connecting to the PC, where _Motive_ is running
@@ -72,7 +72,7 @@ these changes will only be visual - the Code running in the background does not 
 
 **You should now have an open 'SampleScene' without any Errors in the Console. Warnings about deprecated functions can be discarded at this time.**
 
-## Creation of the Unity-Scene
+## 3. Creation of the Unity-Scene
 You can choose to create a new Scene, or to use the existing SampleScene. Visual aspects like Lighting is not important for the implementation of
 the project, and will for simplicity reasons therefore not be explained here.
 1. Main Object for OptiTrack
@@ -89,8 +89,8 @@ the project, and will for simplicity reasons therefore not be explained here.
 
 	The IP-Address of the own PC/Laptop must be entered manually into the corresponding field, so that the communication between Unity and Motive
 	can be handled. It is possible to obtain this IP automatically at every startup, but this requires the LAN Network Controller to be available 
-	for the system at any time - a typical LAN-Adapter will not register as a Network Device within Windows, so a PC/Laptop with a dedicated LAN-
-	Port is recommended.
+	for the system at any time - a typical LAN-Adapter will not register as a Network Device within Windows, so a PC/Laptop with a dedicated 
+    LAN-Port is recommended. <br>
 	To implement the automatic obtainment of the IP-Address, you will have to edit the existing Script:
 	1. 'Three-Dot Menu' (top right corner of the component) -> Edit Script
 	2. Add the following section of code to the script (e.g. before the _Update_-Function)
@@ -106,16 +106,190 @@ the project, and will for simplicity reasons therefore not be explained here.
     step. If no, follow the steps within the _Troubleshooting_-Section.
 3. TelloController
 	- Create an empty GameObject and move it to the Origin of the Level (X=0, Y=0, Z=0)
-	- Attach the _TelloController.cs_-Script as a Component
+	- Attach the _TelloController.cs_-Script as a Component (included in the _TelloLib_-Repo)
+    ```
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using TelloLib;
+    using System.Net.Sockets;
+    using System.Net;
+    using System.Threading;
+    using System;
+
+    public class TelloController : SingletonMonoBehaviour<TelloController> {
+
+	    private static bool isLoaded = false;
+
+	    private TelloVideoTexture telloVideoTexture;
+
+	    // FlipType is used for the various flips supported by the Tello.
+	    public enum FlipType
+	    {
+
+		    // FlipFront flips forward.
+		    FlipFront = 0,
+
+		    // FlipLeft flips left.
+		    FlipLeft = 1,
+
+		    // FlipBack flips backwards.
+		    FlipBack = 2,
+
+		    // FlipRight flips to the right.
+		    FlipRight = 3,
+
+		    // FlipForwardLeft flips forwards and to the left.
+		    FlipForwardLeft = 4,
+
+		    // FlipBackLeft flips backwards and to the left.
+		    FlipBackLeft = 5,
+
+		    // FlipBackRight flips backwards and to the right.
+		    FlipBackRight = 6,
+
+		    // FlipForwardRight flips forewards and to the right.
+		    FlipForwardRight = 7,
+	    };
+
+	    // VideoBitRate is used to set the bit rate for the streaming video returned by the Tello.
+	    public enum VideoBitRate
+	    {
+		    // VideoBitRateAuto sets the bitrate for streaming video to auto-adjust.
+		    VideoBitRateAuto = 0,
+
+		    // VideoBitRate1M sets the bitrate for streaming video to 1 Mb/s.
+		    VideoBitRate1M = 1,
+
+		    // VideoBitRate15M sets the bitrate for streaming video to 1.5 Mb/s
+		    VideoBitRate15M = 2,
+
+		    // VideoBitRate2M sets the bitrate for streaming video to 2 Mb/s.
+		    VideoBitRate2M = 3,
+
+		    // VideoBitRate3M sets the bitrate for streaming video to 3 Mb/s.
+		    VideoBitRate3M = 4,
+
+		    // VideoBitRate4M sets the bitrate for streaming video to 4 Mb/s.
+		    VideoBitRate4M = 5,
+
+	    };
+
+	    override protected void Awake()
+	    {
+		    if (!isLoaded) {
+			    DontDestroyOnLoad(this.gameObject);
+			    isLoaded = true;
+		    }
+		    base.Awake();
+
+		    Tello.onConnection += Tello_onConnection;
+		    Tello.onUpdate += Tello_onUpdate;
+		    Tello.onVideoData += Tello_onVideoData;
+
+		    if (telloVideoTexture == null)
+			    telloVideoTexture = FindObjectOfType<TelloVideoTexture>();
+
+	    }
+
+	    private void OnEnable()
+	    {
+		    if (telloVideoTexture == null)
+			    telloVideoTexture = FindObjectOfType<TelloVideoTexture>();
+	    }
+
+	    private void Start()
+	    {
+		    if (telloVideoTexture == null)
+			    telloVideoTexture = FindObjectOfType<TelloVideoTexture>();
+
+		    Tello.startConnecting();
+	    }
+
+	    void OnApplicationQuit()
+	    {
+		    Tello.disconnect();
+	    }
+
+	    // Update is called once per frame
+	    void Update () {
+
+		    if (Input.GetKeyDown(KeyCode.T)) {
+			    Tello.takeOff();
+		    } else if (Input.GetKeyDown(KeyCode.L)) {
+			    Tello.land();
+		    }
+
+		    float lx = 0f;
+		    float ly = 0f;
+		    float rx = 0f;
+		    float ry = 0f;
+
+		    if (Input.GetKey(KeyCode.UpArrow)) {
+			    ry = 1;
+		    }
+		    if (Input.GetKey(KeyCode.DownArrow)) {
+			    ry = -1;
+		    }
+		    if (Input.GetKey(KeyCode.RightArrow)) {
+			    rx = 1;
+		    }
+		    if (Input.GetKey(KeyCode.LeftArrow)) {
+			    rx = -1;
+		    }
+		    if (Input.GetKey(KeyCode.W)) {
+			    ly = 1;
+		    }
+		    if (Input.GetKey(KeyCode.S)) {
+			    ly = -1;
+		    }
+		    if (Input.GetKey(KeyCode.D)) {
+			    lx = 1;
+		    }
+		    if (Input.GetKey(KeyCode.A)) {
+			    lx = -1;
+		    }
+		    //Tello.controllerState.setAxis(lx, ly, rx, ry);
+	    }
+
+	    private void Tello_onUpdate(int cmdId)
+	    {
+		    //throw new System.NotImplementedException();
+		    //Debug.Log("Tello_onUpdate : " + Tello.state);
+	    }
+
+	    private void Tello_onConnection(Tello.ConnectionState newState)
+	    {
+		    //throw new System.NotImplementedException();
+		    //Debug.Log("Tello_onConnection : " + newState);
+		    if (newState == Tello.ConnectionState.Connected) {
+                Tello.queryAttAngle();
+                Tello.setMaxHeight(50);
+
+			    Tello.setPicVidMode(1); // 0: picture, 1: video
+			    Tello.setVideoBitRate((int)VideoBitRate.VideoBitRateAuto);
+			    //Tello.setEV(0);
+			    Tello.requestIframe();
+		    }
+	    }
+
+	    private void Tello_onVideoData(byte[] data)
+	    {
+		    //Debug.Log("Tello_onVideoData: " + data.Length);
+		    if (telloVideoTexture != null)
+			    telloVideoTexture.PutVideoData(data);
+	    }
+    }
+    ```
 4. Canvas for Drone Info (optional)
-	- Open the _Master_-Scene within _Assets/Scenes_ as an additional scene (drag it into the empty space of the Hierarchy) and copy the _Canvas_-
-	  GameObject to the own Scene
+	- Open the _Master_-Scene within _Assets/Scenes_ as an additional scene (drag it into the empty space of the Hierarchy) and copy the 
+      _Canvas_-GameObject to the own Scene
 	- The Canvas will show the common instruction for manual flight, for Take Off and Landing and the current Battery SoC.
 5. Recreation of the physical flying space (optional)
 	- You may recreate the current room, where the drone is flying for a better visual replication. I choose to simply measure the tracking area
 	  from the origin and place a modified cube for every wall, so that it is easier to follow the virtual Drone within the space.
 
-## 3. Tello-Drone flight controls
+## 4. Tello-Drone flight controls
 The Tello Drone requires a control input containing a total of four float values:
 - Lateral movement (left/right)
 - Vertical movement (up/down)
@@ -223,7 +397,7 @@ Script calculates the direct Path to the destination and sends the corresponding
 such a flight-system, which are more precise and better adapted to the Tello-Drone, but this code is more like a proof of concept and does its job
 anyways. :)
 
-## 4. Finish Scene-Setup
+## 5. Finish Scene-Setup
 1. (Optional) Copy the _dji_tello.glb_ Drone Model from the Project Repo (provided at the end of this Wiki page) and import it to your project
     - Alternatively you may create any empty GameObject and proceed with this one - the only disadvantage is, that there won't be any visualization
       of the Drones position.
@@ -232,7 +406,7 @@ anyways. :)
     - Rigid Body ID: 100 (recommended) -> You can choose any number, but remember is for later usage!
 3. (Optional) Attach the Render-Camera as a child Object so that it follows the Drone
 
-## 5. Setup for OptiTrack
+## 6. Setup for OptiTrack
 1. Launch _Motive_
 2. Do the usual calibration including the _Wanding_
     **This has to be done every time the camera position changes**
@@ -275,7 +449,7 @@ Write down the IP-Address and enter it in Unity within the _Origin(OptiTrack)_-G
 of rotation offset is clearly visible, do not proceed and redo the last 5 Steps! <br>
 Do not try to fly the drone at this point, as it is not connected with the PC!**
 
-## 6. Connecting the Drone to the PC
+## 7. Connecting the Drone to the PC
 1. Enable WiFi within the Windows-Settings
     - Remove or disable the automatic connection to any known network
     - Windows will recognize, that the Drones WiFi does not provide any connection to the Internet any may change to another WiFi. <br>
