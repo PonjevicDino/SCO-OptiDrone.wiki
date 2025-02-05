@@ -56,6 +56,7 @@ Versions may also be used -> check for compatibility with the used Plugins!)
 1. Clone the GitHub-Repo or download the Code as a ZIP-File
 2. Copy the _Assets_-Folder within ```.\TelloForUnity\TelloUnityDemo\``` into your Project-Folder
 3. The Console will now show an error, that the _TelloLib_ is missing
+![Unity_ConsoleError TelloLib missing](https://github.com/user-attachments/assets/ca49bb15-1dd1-49a1-8727-187300bbf2b1)
 	- This is an error within GitHub, as the required folder cannot be cloned/downloaded
 	- To fix that, clone or download the [_TelloLib_-Repo](https://github.com/comoc/TelloLib)
 	- Copy the _TelloLib_-Folder (not the whole Repo!) into the Unity-Project
@@ -320,7 +321,7 @@ public class DroneMover : MonoBehaviour
             angleToTarget *= -1;
         }
 
-        Debug.Log("Target | Distance: " + distanceToTarget.ToString("0.000") + "m - Angle: " + angleToTarget.ToString("000.000") + "°");
+        Debug.Log("Target | Distance: " + distanceToTarget.ToString("0.000") + "m - Angle: " + angleToTarget.ToString("000.000") + "Â°");
 
         float droneLateral = 0.0f;
         droneLateral = AllignAngleWithTarget(angleToTarget);
@@ -525,7 +526,7 @@ public class DroneAttack : MonoBehaviour
             angleToTarget *= -1;
         }
 
-        Debug.Log("Target | Distance: " + distanceToTarget.ToString("0.000") + "m - Angle: " + angleToTarget.ToString("000.000") + "°");
+        Debug.Log("Target | Distance: " + distanceToTarget.ToString("0.000") + "m - Angle: " + angleToTarget.ToString("000.000") + "Â°");
 
         float droneLateral = 0.0f;
         droneLateral = AllignAngleWithTarget(angleToTarget);
