@@ -54,7 +54,7 @@ Versions may also be used -> check for compatibility with the used Plugins!)
 ### OptiTrack Plugin
 1. Run the downloaded _.unitypackage_-File
 2. Ensure that only one instance of the Editor is running and that the Package Importer shows up
-3. Hit _All_ and then _Import_
+3. Hit _All_ and then _Import_ <br>
    ![Unity_OT-Import](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Unity_OT-Import.png)
 4. Wait, until the Import-Process completes
 
@@ -410,7 +410,7 @@ such a flight-system, which are more precise and better adapted to the Tello-Dro
 anyways. :)
 
 ## 5. Finish Scene-Setup
-1. (Optional) Copy the _dji_tello.glb_ Drone Model from the Project Repo (provided at the end of this Wiki page) and import it to your project
+1. (Optional) Copy the _dji_tello.glb_ Drone Model from the Project Repo (provided at the end of this Wiki page) and import it to your project <br>
     ![Tello_Model](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_Model.png)
     - Alternatively you may create any empty GameObject and proceed with this one - the only disadvantage is, that there won't be any visualization
       of the Drones position.
@@ -451,7 +451,7 @@ Write down the IP-Address and enter it in Unity within the _Origin(OptiTrack)_-G
    height below the cameras view) <br>
    **Hint: As the Drone is a symmetrical object, the lateral orientation may not be captured correctly. To counteract this behavior, place another
    marker at the front or at the back of the Drone. The positioning of that marker is not important - simply remember it, OptiTrack will do the rest.**
-   ![Tello_with_markers](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_with_markers.png)
+   <br>![Tello_with_markers](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_with_markers.png)
 2. Place the Drone at the center of the tracking space
 3. **Rotate the Drone so that it faces precisely in the -X direction** <br>
    This step is crucial and by far the hardest for the whole Recipe as the orientation of the virtual drone **has to match** the physical one. <br>
@@ -892,7 +892,7 @@ No and no? Then, let's bridge the connections together!
 4. Both select the WiFi and the LAN-Interface (or both WiFi-Networks
 ![Connection Bridging - Network-Interfaces](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/ConnectionBridging_Interfaces.png)
 5. Right click -> _Bridge Connections_
-6. You will now see a new Network Interface -> Remember removing the Bridge before changing the WiFi or you won't have any Internet-Connection
+6. You will now see a new Network Interface -> Remember removing the Bridge before changing the WiFi or you won't have any Internet-Connection <br>
 ![Connection Bridging - New Bridge](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/ConnectionBridging_Bridge.png)
 
 7. Try connecting to the WiFi again -> Windows will show the LAN-Interface as _disconnected_, but it is available via the Bridge
