@@ -289,6 +289,7 @@ the project, and will for simplicity reasons therefore not be explained here.
 5. Recreation of the physical flying space (optional)
 	- You may recreate the current room, where the drone is flying for a better visual replication. I choose to simply measure the tracking area
 	  from the origin and place a modified cube for every wall, so that it is easier to follow the virtual Drone within the space.
+![Example Unity-Scene](https://github.com/user-attachments/assets/b63f32fb-2100-4ac0-bd13-0220b7616eab)
 
 ## 4. Tello-Drone flight controls
 The Tello Drone requires a control input containing a total of four float values:
@@ -873,9 +874,12 @@ No and no? Then, let's bridge the connections together!
 1. Open the _old_ control panel in Windows
 2. _Network and Internet_ -> _Network and Sharing Center_
 3. _Change adapter settings_
-4. Both select the WiFi and the LAN-Interface
+4. Both select the WiFi and the LAN-Interface (or both WiFi-Networks
+![Connection Bridging - Network-Interfaces](https://github.com/user-attachments/assets/fe7e359f-d981-4b9b-8bf4-d8747b210e05)
 5. Right click -> _Bridge Connections_
 6. You will now see a new Network Interface -> Remember removing the Bridge before changing the WiFi or you won't have any Internet-Connection
+!Connection Bridging - New Bridge](https://github.com/user-attachments/assets/1b74edff-cf50-48d7-aee3-4edfa5386c0d)
+
 7. Try connecting to the WiFi again -> Windows will show the LAN-Interface as _disconnected_, but it is available via the Bridge
 
 ## The Drone crashed and won't start again!
