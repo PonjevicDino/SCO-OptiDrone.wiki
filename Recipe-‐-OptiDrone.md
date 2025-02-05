@@ -1,4 +1,4 @@
-![Title](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/title.png)
+![Title](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Title.png)
 
 This Project aims to create a implementation of a combination of Drone-Tracking and Drone-Controlling. After the Setup has been completed, you
 will be able to get the accurate location of the Drone into the Unity-Scene while also sending control inputs to the Drone.
@@ -114,7 +114,7 @@ the project, and will for simplicity reasons therefore not be explained here.
 	```
 	Hit _Play_ within the Editor and check if the correct IP has been received (possible via CMD -> _ipconfig /all_). If yes, proceed with the next
     step. If no, follow the steps within the _Troubleshooting_-Section.
-    ![CMD_IP](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/CMD_IP_.png)
+    ![CMD_IP](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/CMD_IP.png)
 3. TelloController
 	- Create an empty GameObject and move it to the Origin of the Level (X=0, Y=0, Z=0)
 	- Attach the _TelloController.cs_-Script as a Component (included in the _TelloLib_-Repo)
@@ -411,7 +411,7 @@ anyways. :)
 
 ## 5. Finish Scene-Setup
 1. (Optional) Copy the _dji_tello.glb_ Drone Model from the Project Repo (provided at the end of this Wiki page) and import it to your project
-    ![Tello_Model](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello-Model.png)
+    ![Tello_Model](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_Model.png)
     - Alternatively you may create any empty GameObject and proceed with this one - the only disadvantage is, that there won't be any visualization
       of the Drones position.
 2. Attach the _OptiTrack Rigid Body_ Component to the Drone/GameObject
@@ -502,7 +502,7 @@ Unity by following a few simple steps:
 9. Enter the previously assigned ID as the StreamingID
 
 ## Attack-Mode
-![Tello_Attack](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_Attack.png)
+![Tello_Attack](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_Attack.gif)
 With the Attack-Mode enabled, the Drone will try to reach the target destination, which is constantly moving. This control-setup is more aggressive
 than the normal _DroneMover_, providing about 10 Minutes of action by fleeing from the Drone (until the Battery dies) ;)
 
@@ -660,7 +660,7 @@ To stop the Drone:
 - ... wait until the Battery runs out of charge ;)
 
 ## Route-Mode
-![Tello_FlightPath](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_FlightPath.png)
+![Tello_FlightPath](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_FlightPath.gif)
 In this mode, you can draw any flight route within the tracking area by moving the tracked GameObject. The Drone will fly according to that path
 in a loop until the mode is exited.
 
