@@ -56,7 +56,7 @@ Versions may also be used -> check for compatibility with the used Plugins!)
 1. Clone the GitHub-Repo or download the Code as a ZIP-File
 2. Copy the _Assets_-Folder within ```.\TelloForUnity\TelloUnityDemo\``` into your Project-Folder
 3. The Console will now show an error, that the _TelloLib_ is missing
-![Unity_ConsoleError TelloLib missing](https://github.com/user-attachments/assets/ca49bb15-1dd1-49a1-8727-187300bbf2b1)
+![Unity_ConsoleError TelloLib missing](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Unity_Console_TelloLib-Error.png)
 	- This is an error within GitHub, as the required folder cannot be cloned/downloaded
 	- To fix that, clone or download the [_TelloLib_-Repo](https://github.com/comoc/TelloLib)
 	- Copy the _TelloLib_-Folder (not the whole Repo!) into the Unity-Project
@@ -289,7 +289,7 @@ the project, and will for simplicity reasons therefore not be explained here.
 5. Recreation of the physical flying space (optional)
 	- You may recreate the current room, where the drone is flying for a better visual replication. I choose to simply measure the tracking area
 	  from the origin and place a modified cube for every wall, so that it is easier to follow the virtual Drone within the space.
-![Example Unity-Scene](https://github.com/user-attachments/assets/b63f32fb-2100-4ac0-bd13-0220b7616eab)
+![Example Unity-Scene](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/ExampleScene.png)
 
 ## 4. Tello-Drone flight controls
 The Tello Drone requires a control input containing a total of four float values:
@@ -875,10 +875,10 @@ No and no? Then, let's bridge the connections together!
 2. _Network and Internet_ -> _Network and Sharing Center_
 3. _Change adapter settings_
 4. Both select the WiFi and the LAN-Interface (or both WiFi-Networks
-![Connection Bridging - Network-Interfaces](https://github.com/user-attachments/assets/fe7e359f-d981-4b9b-8bf4-d8747b210e05)
+![Connection Bridging - Network-Interfaces](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/ConnectionBridging_Interfaces.png)
 5. Right click -> _Bridge Connections_
 6. You will now see a new Network Interface -> Remember removing the Bridge before changing the WiFi or you won't have any Internet-Connection
-!Connection Bridging - New Bridge](https://github.com/user-attachments/assets/1b74edff-cf50-48d7-aee3-4edfa5386c0d)
+![Connection Bridging - New Bridge](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/ConnectionBridging_Bridge.png)
 
 7. Try connecting to the WiFi again -> Windows will show the LAN-Interface as _disconnected_, but it is available via the Bridge
 
