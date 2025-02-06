@@ -407,7 +407,7 @@ public class DroneMover : MonoBehaviour
 The advantage of this approach is the splitting of components into the essential controls and the commands. With my (simple) implementation, the
 Script calculates the direct Path to the destination and sends the corresponding flight input to the drone. There are many other ways of implementing
 such a flight-system, which are more precise and better adapted to the Tello-Drone, but this code is more like a proof of concept and does its job
-anyways. :)
+anyways.
 
 ## 5. Finish Scene-Setup
 1. (Optional) Copy the _dji_tello.glb_ Drone Model from the Project Repo (provided at the end of this Wiki page) and import it to your project <br>
@@ -436,7 +436,7 @@ may help keeping the Scene clean and minimize the Bandwidth usage. This tutorial
 
 ### Settings for Data Streaming
 Open the Preferences within _Motive_ and switch to the _Streaming_ Tab
-- Enable: Of course ;)
+- Enable: Of course :wink:
 - Local Interface: Select the IP, that is in the same Subnet as your own PC (typically this will be an IP starting with ```10.X.X.X``` or
   ```192.168.X.X```). If only one PC is used, select ```127.0.0.1``` or _loopback_!
 - Transmission Type: Unicast
@@ -486,7 +486,7 @@ Do not try to fly the drone at this point, as it is not connected with the PC!**
    straight up to the TakeOff position again!
    
 # Flying Modes
-Now that the Drone is up and flying and even tracked by OptiTrack, it's time to give it some commands. :)
+Now that the Drone is up and flying and even tracked by OptiTrack, it's time to give it some commands.
 
 ## General Setup
 Simply having a trackable Drone in Unity is quite boring, so let's add some other components. Every tracked object by OptiTrack can be moved into
@@ -504,7 +504,7 @@ Unity by following a few simple steps:
 ## Attack-Mode
 ![Tello_Attack](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_Attack.gif)
 With the Attack-Mode enabled, the Drone will try to reach the target destination, which is constantly moving. This control-setup is more aggressive
-than the normal _DroneMover_, providing about 10 Minutes of action by fleeing from the Drone (until the Battery dies) ;)
+than the normal _DroneMover_, providing about 10 Minutes of action by fleeing from the Drone (until the Battery dies)! :laughing:
 
 ```
 using System;
@@ -657,7 +657,7 @@ public class DroneAttack : MonoBehaviour
 To stop the Drone:
 - Hit _Space_ again _or_
 - ... press and hold _L_
-- ... wait until the Battery runs out of charge ;)
+- ... wait until the Battery runs out of charge :wink:
 
 ## Route-Mode
 ![Tello_FlightPath](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_FlightPath.gif)
@@ -819,7 +819,8 @@ public class DroneFlightPath : MonoBehaviour
 ### Usage
 1. Again, boot up the Drone and connect to the Tello-WiFi <br>
    **Do not press _T_ for TakeOff this time!**
-2. Press _P_ to begin with the flight path tracking
+2. Press _P_ to begin with the flight path tracking <br>
+   ![Tello_FlightPathDrawing](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_FlightPathDrawing.gif)
 3. Move the tracked object to create the path
 4. Step away from the Drone and hit _P_ again
 5. Observe the Drone replicating the flight path
@@ -838,22 +839,25 @@ Extending this Project is quite simple as it only requires two steps:
 2. Writing custom code for the flight controls
 
 Some possible extensions would be a _KeepDistance_-Mode, a _Flee_-Mode or a combination of all already existing Modes together. Feel free to try
-out the available Project and experiment a bit with the combination of Drone-Flying and OptiTrack. :)
+out the available Project and experiment a bit with the combination of Drone-Flying and OptiTrack!
 
 ## Tracking a Skeleton
+![Tello_Skeleton](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_Skeleton.gif)
 There is also the possibility to track a skeleton instead of a simple Rigidbody. There is no additional Work to do within Unity, you simply have
 to attach the _OptitrackSkeletonAnimator_-Script to the GameObject. <br>
 For simplicity, it is recommended to simply use the skeleton Prefab available within ```.\Assets\optitrack-unity\OptiTrack\Prefabs\```
 
-In _Motive_ it is necessary to create a new trackable skeleton, so put on the Motion-Suit! ;) <br>
+![Tello_SkeletonUnity](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_SkeletonUnity.png)
+In _Motive_ it is necessary to create a new trackable skeleton, so put on the Motion-Suit! :smiley: <br>
 After that, follow the steps for Skeleton-Creation within _Motive_ or simply select all of the tracked Markers and put them into a Skeleton. The
 first way might be easier, as you will get visual information from _Motive_ which markers are at the correct place and which ones are not trackable.
 When the Skeleton has been created, name it, so you can get the data in Unity. That's now, where the only difference comes in - you don't have to
 assign an ID, but a name.
 
-At the end, simply assign the wanted Script to any body part and maybe **do not connect the Attack-Script with the head of the Skeleton! ;)**
+At the end, simply assign the wanted Script to any body part and maybe **do not connect the Attack-Script with the head of the Skeleton! :wink:**
 
 # Safety
+![Tello_Safety](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_Safety.gif)
 You may have noticed, that the Drone is not able to stay near the ground by itself and landing can be a quite tedious process. This is
 because of a built-in mechanism preventing the Drone from hitting any stationary (thin) object, placed on the floor. This can be used as a
 safety-mechanism, especially, when tracking a Skeleton with the Attack-Mode. Simply lay on the ground with the chest down and wait until the Drone
@@ -861,7 +865,7 @@ begins circling above the target - then move away in one quick motion as the dro
 ... or simply hit the Drone with the leg/hand -> not really the way to go, but better than being injured by the propellers.
 
 # Troubleshooting
-Any problems? This section is here to help! :)
+Any problems? This section is here to help!
 
 ## I've started the PlayMode but Unity is not responding anymore
 **Very important: Check if _Motive_ is frozen! (Look at the Timer at the bottom of the Window)**
@@ -882,7 +886,7 @@ _Motive_ again.
 ## I can't have two simultaneous connections via LAN and WiFi! What to do?
 It might be necessary to _bridge_ the two connections together. But at first, ensure, that the PC is connecting only to the Tello-WiFi and not to
 any other one providing an internet connection! If the _bridging_ is done too early ... congratulations! **You've now created a big "Infinity"-Loop
-in any Domain-Network including alerting every IT-Admin responsible for the infrastructure ;)** <br>
+in any Domain-Network including alerting every IT-Admin responsible for the infrastructure.** <br>
 Check also, if you have any virtual Network-Card installed, like _Hyper-V_ or _Wireguard_.
 
 No and no? Then, let's bridge the connections together!
@@ -921,7 +925,9 @@ for any damage.
 The Battery is almost empty. Either land the Drone or brace for impact after a few minutes!
 
 ## OptiTrack is tracking two Drones/Objects somehow, but it should only be one!
-Recalibrate the cameras! The position of some cameras has been changed since the last callibration.
+Recalibrate the cameras! The position of some cameras has been changed since the last calibration.
 
 # The GitHub Repo
 Get the current state of the Project from [here](https://github.com/PonjevicDino/SCO-OptiDrone)
+
+****Videos created with kind help from Luca Geiger :smile:****
