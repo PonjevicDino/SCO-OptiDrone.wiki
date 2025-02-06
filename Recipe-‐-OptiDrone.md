@@ -847,7 +847,7 @@ There is also the possibility to track a skeleton instead of a simple Rigidbody.
 to attach the _OptitrackSkeletonAnimator_-Script to the GameObject. <br>
 For simplicity, it is recommended to simply use the skeleton Prefab available within ```.\Assets\optitrack-unity\OptiTrack\Prefabs\```
 
-![Tello_SkeletonUnity](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_SkeletonUnity.png)
+![Tello_SkeletonUnity](https://raw.githubusercontent.com/PonjevicDino/SCO-OptiDrone/refs/heads/main/Wiki_Resources/Tello_SkeletonUnity.png) <br>
 In _Motive_ it is necessary to create a new trackable skeleton, so put on the Motion-Suit! :smiley: <br>
 After that, follow the steps for Skeleton-Creation within _Motive_ or simply select all of the tracked Markers and put them into a Skeleton. The
 first way might be easier, as you will get visual information from _Motive_ which markers are at the correct place and which ones are not trackable.
